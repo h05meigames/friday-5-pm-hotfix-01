@@ -6,12 +6,25 @@ Deterministic, stdlib only, no network, no clock, no randomness.
 
 Entry v1 (draft written in this session):
   "fix: revert the Friday 5pm deploy that took checkout down" (57 chars)
+
+Entry v2 (FINAL — revised in this session, three real improvements):
+  "fix: revert Friday 5pm deploy; checkout back before the weekend"
+  (63 chars)
+  1. Drops the relative clause ("the ... that took ... down") for the
+     standard imperative revert phrasing — fewer words to the point, and
+     the break is now carried by the result clause instead of explained.
+  2. The semicolon puts the outcome ("checkout back") where a tired
+     engineer's eye lands: what broke (checkout) + that it is fixed
+     (back), not just the action taken.
+  3. "before the weekend" adds the Friday-5pm wit from the situation
+     itself — the deploy must not eat the weekend, everyone wants to go
+     home — with no pun bolted on, no exclamation, no filler.
 """
 
 import os
 from pathlib import Path
 
-LINE = "fix: revert the Friday 5pm deploy that took checkout down"
+LINE = "fix: revert Friday 5pm deploy; checkout back before the weekend"
 
 # The file content is the line plus one trailing newline; the gate reads
 # the FILE, so validate exactly what gets written (an earlier entry's
